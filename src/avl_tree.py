@@ -10,6 +10,9 @@ class TreeNode[T]:
         self.right: Self | None = None
         self.height: int = 1
 
+    def __repr__(self) -> str:
+        return f"TreeNode(data={self.data})"
+
     @staticmethod
     def getHeight(node: "TreeNode | None") -> int:
         if not node:
@@ -24,7 +27,6 @@ class TreeNode[T]:
 
     @staticmethod
     def rightRotate(y: "TreeNode") -> "TreeNode":
-        print("Rotate right on node", y.data)
         x = y.left
         T2 = x.right
         x.right = y
@@ -35,7 +37,6 @@ class TreeNode[T]:
 
     @staticmethod
     def leftRotate(x: "TreeNode") -> "TreeNode":
-        print("Rotate left on node", x.data)
         y = x.right
         T2 = y.left
         y.left = x
