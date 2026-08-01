@@ -14,35 +14,35 @@ class TreeNode[T]:
         return f"TreeNode(data={self.data})"
 
     @staticmethod
-    def getHeight(node: "TreeNode | None") -> int:
+    def get_height(node: "TreeNode | None") -> int:
         if not node:
             return 0
         return node.height
 
     @staticmethod
-    def getBalance(node: "TreeNode | None") -> int:
+    def get_balance(node: "TreeNode | None") -> int:
         if not node:
             return 0
-        return TreeNode.getHeight(node.left) - TreeNode.getHeight(node.right)
+        return TreeNode.get_height(node.left) - TreeNode.get_height(node.right)
 
     @staticmethod
-    def rightRotate(y: "TreeNode") -> "TreeNode":
+    def right_rotate(y: "TreeNode") -> "TreeNode":
         x = y.left
         T2 = x.right
         x.right = y
         y.left = T2
-        y.height = 1 + max(TreeNode.getHeight(y.left), TreeNode.getHeight(y.right))
-        x.height = 1 + max(TreeNode.getHeight(x.left), TreeNode.getHeight(x.right))
+        y.height = 1 + max(TreeNode.get_height(y.left), TreeNode.get_height(y.right))
+        x.height = 1 + max(TreeNode.get_height(x.left), TreeNode.get_height(x.right))
         return x
 
     @staticmethod
-    def leftRotate(x: "TreeNode") -> "TreeNode":
+    def left_rotate(x: "TreeNode") -> "TreeNode":
         y = x.right
         T2 = y.left
         y.left = x
         x.right = T2
-        x.height = 1 + max(TreeNode.getHeight(x.left), TreeNode.getHeight(x.right))
-        y.height = 1 + max(TreeNode.getHeight(y.left), TreeNode.getHeight(y.right))
+        x.height = 1 + max(TreeNode.get_height(x.left), TreeNode.get_height(x.right))
+        y.height = 1 + max(TreeNode.get_height(y.left), TreeNode.get_height(y.right))
         return y
 
     @staticmethod
@@ -57,27 +57,27 @@ class TreeNode[T]:
 
         # Update the balance factor and balance the tree
         node.height = 1 + max(
-            TreeNode.getHeight(node.left), TreeNode.getHeight(node.right)
+            TreeNode.get_height(node.left), TreeNode.get_height(node.right)
         )
-        balance = TreeNode.getBalance(node)
+        balance = TreeNode.get_balance(node)
 
         # Balancing the tree
         # Left Left
-        if balance > 1 and TreeNode.getBalance(node.left) >= 0:
-            return TreeNode.rightRotate(node)
+        if balance > 1 and TreeNode.get_balance(node.left) >= 0:
+            return TreeNode.right_rotate(node)
 
         # Left Right
-        if balance > 1 and TreeNode.getBalance(node.left) < 0:
-            node.left = TreeNode.leftRotate(node.left)
-            return TreeNode.rightRotate(node)
+        if balance > 1 and TreeNode.get_balance(node.left) < 0:
+            node.left = TreeNode.left_rotate(node.left)
+            return TreeNode.right_rotate(node)
 
         # Right Right
-        if balance < -1 and TreeNode.getBalance(node.right) <= 0:
-            return TreeNode.leftRotate(node)
+        if balance < -1 and TreeNode.get_balance(node.right) <= 0:
+            return TreeNode.left_rotate(node)
 
         # Right Left
-        if balance < -1 and TreeNode.getBalance(node.right) > 0:
-            node.right = TreeNode.rightRotate(node.right)
-            return TreeNode.leftRotate(node)
+        if balance < -1 and TreeNode.get_balance(node.right) > 0:
+            node.right = TreeNode.right_rotate(node.right)
+            return TreeNode.left_rotate(node)
 
         return node
