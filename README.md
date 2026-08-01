@@ -1,4 +1,37 @@
-# Summary
+# goit-algo-hw-08
+
+Домашнє завдання з алгоритмів: AVL/BST-дерево та об’єднання кабелів за допомогою купи.
+
+## Завдання
+
+### Завдання 1 — мінімальне значення в дереві
+
+Функція `min_value_node` знаходить найменше значення в AVL-дереві, рухаючись лівою гілкою.
+
+- Реалізація: [`src/avl_tree_algorithms.py`](src/avl_tree_algorithms.py)
+- Дерево: [`src/avl_tree.py`](src/avl_tree.py)
+- Тести: [`tests/test_min_avl_tree.py`](tests/test_min_avl_tree.py)
+
+### Завдання 2 — сума всіх значень у дереві
+
+Функція `sum_avl_tree` обчислює суму всіх вузлів AVL-дерева рекурсивним обходом.
+
+- Реалізація: [`src/avl_tree_algorithms.py`](src/avl_tree_algorithms.py)
+- Тести: [`tests/test_sum_avl_tree.py`](tests/test_sum_avl_tree.py)
+
+### Завдання 3 — мінімальна вартість об’єднання кабелів
+
+Задача на купу (`heapq`): кабелі об’єднуються по два; вартість з’єднання — сума їхніх довжин. Алгоритм щоразу бере два найкоротші кабелі, щоб мінімізувати загальні витрати.
+
+- Реалізація: [`src/cable_merge.py`](src/cable_merge.py) (`merge_cables`)
+
+Демонстрація всіх завдань: [`main.py`](main.py).
+
+```bash
+uv run python main.py
+```
+
+## Tooling
 
 It is a template for GoIT python homework project with following tools:
 
@@ -13,28 +46,28 @@ It is a template for GoIT python homework project with following tools:
 
 - [mise](https://mise.jdx.dev/getting-started.html) installed and activated in your shell (for example `eval "$(mise activate bash)"` for Bash).
 
-Python is pinned via [mise.toml](mise.toml) (default **3.12**, overridable with `PYTHON_VERSION`). The repo also carries `[.python-version](.python-version)` for tooling that reads it.
+Python is pinned via [mise.toml](mise.toml) (default **3.12**, overridable with `PYTHON_VERSION`). The repo also carries [`.python-version`](.python-version) for tooling that reads it.
 
 ## Quick start
 
 1. **Trust and install tools** (from the repo root):
-  ```bash
+   ```bash
    mise trust
    mise install
   ```
    This installs **Python**, **uv**, and **ruff**, and with `python.uv_venv_auto` manages `[.venv](.venv)`.
 2. **Install dependencies** (from [pyproject.toml](pyproject.toml) + [uv.lock](uv.lock)):
-  ```bash
+   ```bash
    uv sync
-  ```
+   ```
 3. **Install pre-commit hooks** (once per clone, after `uv sync`):
-  ```bash
+   ```bash
    mise run pre-commit-install
-  ```
+   ```
 4. **Add a new dependency** (updates `pyproject.toml` and `uv.lock`):
-  ```bash
+   ```bash
    uv add <package>
-  ```
+   ```
    Or use the mise task (see `mise run install --help` for argument passing on your mise version).
 
 ## Layout
@@ -45,9 +78,9 @@ Python is pinned via [mise.toml](mise.toml) (default **3.12**, overridable with 
 
 ## Common commands
 
-
 | Goal                        | Command                                   |
 | --------------------------- | ----------------------------------------- |
+| Run the demo                | `uv run python main.py`                   |
 | Run tests                   | `mise run test` or `uv run pytest tests/` |
 | Lint `src/`                 | `mise run lint`                           |
 | Project / venv info         | `mise run info`                           |
@@ -55,8 +88,7 @@ Python is pinned via [mise.toml](mise.toml) (default **3.12**, overridable with 
 | Build HTML docs             | `mise run build-docs` (`mise run bd`)     |
 | Install pre-commit hooks    | `mise run pre-commit-install`             |
 
-
-HTML output goes to `**docs/build/**` (open `docs/build/index.html` after a build).
+HTML output goes to [`docs/build/`](docs/build/) (open `docs/build/index.html` after a build).
 
 After `sphinx-apidoc` adds `.rst` files under [docs/source](docs/source), include them in the `toctree` in [docs/source/index.rst](docs/source/index.rst) so they appear in the built site.
 
